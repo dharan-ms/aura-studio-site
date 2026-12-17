@@ -1,0 +1,4 @@
+{
+  "summary": "Added a Templates section to the Aura Studio demo using the free library from motionsites.ai/templates/free: 338 designs with names, categories, previews, popular order, filters, detail pages, copy prompt, live preview, and HTML download. Copyable prompts and downloadable HTML are original Aura Studio versions for this site rather than the original MotionSites prompt files and source code.",
+  "current_status": "Templates is live in the nav at /templates. The free catalog, filters, cards, and detail actions were checked in the browser. Home still loads with the existing prompt library."
+}

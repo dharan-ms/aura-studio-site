@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { PROMPTS } from "../data.js";
+import { FREE_TEMPLATES } from "../freeTemplates.js";
 
 const LINKS = [
   { to: "/mcp", label: "MCP", badge: "New" },
+  { to: "/templates", label: "Templates" },
   { to: "/backgrounds", label: "Animated Backgrounds" },
   { to: "/academy", label: "Academy" },
   { to: "/affiliates", label: "Affiliate" },
@@ -38,7 +40,28 @@ export default function Layout() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const hits = PROMPTS.filter((p) => p.title.toLowerCase().includes(query.toLowerCase())).slice(0, 6);
+  const needle = query.toLowerCase();
+  const promptHits = PROMPTS.filter((p) => p.title.toLowerCase().includes(needle)).slice(0, 4).map((p) => ({
+    id: p.id,
+    title: p.title,
+    category: p.category,
+    image: p.image,
+    to: `/?prompt=${p.id}`,
+  }));
+  const templateHits = FREE_TEMPLATES.filter((p) => p.title.toLowerCase().includes(needle)).slice(0, 4).map((p) => ({
+    id: `t-${p.id}`,
+    title: p.title,
+    category: `${p.category} · Template`,
+    image: p.image,
+    to: `/templates/${p.id}`,
+  }));
+  const hits = query ? [...templateHits, ...promptHits].slice(0, 8) : PROMPTS.slice(0, 5).map((p) => ({
+    id: p.id,
+    title: p.title,
+    category: p.category,
+    image: p.image,
+    to: `/?prompt=${p.id}`,
+  }));
 
   return (
     <div>
@@ -99,8 +122,8 @@ export default function Layout() {
           <div className="search-panel" role="dialog" aria-label="Search prompts">
             <input autoFocus placeholder="Search prompts" value={query} onChange={(e) => setQuery(e.target.value)} />
             <div style={{ marginTop: 10 }}>
-              {(query ? hits : PROMPTS.slice(0, 5)).map((p) => (
-                <button key={p.id} className="search-hit" onClick={() => { setSearch(false); navigate(`/?prompt=${p.id}`); }}>
+              {hits.map((p) => (
+                <button key={p.id} className="search-hit" onClick={() => { setSearch(false); navigate(p.to); }}>
                   <img src={p.image} alt="" />
                   <div>
                     <strong>{p.title}</strong>
